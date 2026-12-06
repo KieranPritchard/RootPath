@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 type Theme = "dark" | "light" | "system"
@@ -83,14 +85,7 @@ export function ThemeProvider({
   disableTransitionOnChange = true,
   ...props
 }: ThemeProviderProps) {
-  const [theme, setThemeState] = React.useState<Theme>(() => {
-    const storedTheme = localStorage.getItem(storageKey)
-    if (isTheme(storedTheme)) {
-      return storedTheme
-    }
-
-    return defaultTheme
-  })
+  const [theme, setThemeState] = React.useState<Theme>(defaultTheme)
 
   const setTheme = React.useCallback(
     (nextTheme: Theme) => {
@@ -118,6 +113,13 @@ export function ThemeProvider({
     },
     [disableTransitionOnChange]
   )
+
+  React.useEffect(() => {
+    const storedTheme = localStorage.getItem(storageKey)
+    if (isTheme(storedTheme)) {
+      setThemeState(storedTheme)
+    }
+  }, [storageKey])
 
   React.useEffect(() => {
     applyTheme(theme)

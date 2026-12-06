@@ -1,12 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
-import fs from "node:fs"
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
-import * as path from "node:path"
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
-import process from "node:process"
+import { linksConfig } from "../lib/links"
 
 // Type to store the check result
 interface CheckResult {
@@ -53,32 +45,11 @@ async function checkUrl(url: string): Promise<CheckResult> {
   }
 }
 
-// Function to validate links from file
-async function validateLinksFromFile(): Promise<void> {
-  // Stores the file path
-  const filePath:string = path.resolve(process.cwd(), "public/links.json")
-
-  // Checks if the file exists
-  if (!fs.existsSync(filePath)) {
-    console.error(`Error: Could not find file at ${filePath}`)
-    process.exit(1)
-  }
-
-  let links: Array<{ type?: string; link?: string }> = []
-  try {
-    links = JSON.parse(fs.readFileSync(filePath, "utf-8"))
-  } catch (error: unknown) {
-    const errorMessage:string = error instanceof Error ? error.message : String(error)
-    console.error(`Error: Could not parse ${filePath}: ${errorMessage}`)
-    process.exit(1)
-  }
-
-  // Extract web links from JSON link entries
-  const urls = links
-    .filter((item): item is { type: "link"; link: string } =>
-      item.type === "link" && typeof item.link === "string"
-    )
-    .map((item) => item.link)
+// Function to validate configured links
+async function validateConfiguredLinks(): Promise<void> {
+  const urls = linksConfig.flatMap((item) =>
+    item.type === "link" ? [item.link] : []
+  )
 
   // Deduplicate URLs without spread operator
   const uniqueUrls = Array.from(new Set(urls))
@@ -90,7 +61,7 @@ async function validateLinksFromFile(): Promise<void> {
   }
 
   console.log(
-    `Found ${uniqueUrls.length} unique web links to validate in public/links.json...\n`
+    `Found ${uniqueUrls.length} unique web links to validate in lib/links.tsx...\n`
   )
 
   // Stores the results
@@ -127,4 +98,4 @@ async function validateLinksFromFile(): Promise<void> {
   }
 }
 
-void validateLinksFromFile()
+void validateConfiguredLinks()
