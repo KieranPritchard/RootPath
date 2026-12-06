@@ -25,7 +25,7 @@ function Header({ className }: HeaderProps) {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                 >
                     {/* Displays the image of me */}
-                    <Avatar className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 shadow-2xl shadow-primary/10 border-4 border-primary/15 ring-2 ring-primary/5 ring-offset-2 ring-offset-card">
+                    <Avatar className="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 shadow-2xl shadow-primary/10 border-4 border-primary/15 ring-2 ring-primary/5 ring-offset-2 ring-offset-card">
                         <AvatarImage 
                             src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/profile/kieran-pritchard.jpg`}
                             alt="Kieran Pritchard" 

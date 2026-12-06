@@ -11,7 +11,7 @@ export default async function Page() {
   // Loads in the links from the config file
   const links = await loadLinks();
   return (
-    <div className="flex h-dvh items-center justify-center overflow-hidden bg-background px-3 py-2 selection:bg-primary/20 selection:text-primary sm:px-6 lg:px-8">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-3 py-2 selection:bg-primary/20 selection:text-primary sm:px-6 lg:px-8">
       {/* The main container for the page content */}
       <Container>
         {/* The main content of the page, including the header, summary, and quick links */}

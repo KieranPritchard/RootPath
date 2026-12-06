@@ -70,7 +70,7 @@ function ImageButton({ text, image, altText, icon, className }: ImageButtonProps
                 </motion.div>
                 
                 {/* Content of the alert dialog once it renders */}
-                <AlertDialogContent className="bg-card border-border/40 max-w-[90vw] sm:max-w-md rounded-2xl shadow-2xl shadow-primary/10">
+                <AlertDialogContent className="bg-card border-border/40 w-[calc(100vw_-_2rem)] sm:w-full max-h-[calc(100dvh_-_2rem)] overflow-y-auto data-[size=default]:max-w-[calc(100vw_-_2rem)] sm:data-[size=default]:max-w-md rounded-2xl shadow-2xl shadow-primary/10">
                     {/* Stores the header */}
                     <AlertDialogHeader>
                         <AlertDialogTitle className="text-foreground text-center text-lg font-bold tracking-tight">
@@ -91,7 +91,7 @@ function ImageButton({ text, image, altText, icon, className }: ImageButtonProps
                         <img
                             src={image}
                             alt={altText}
-                            className="w-full max-w-70 sm:max-w-[320px] aspect-square object-contain rounded-xl shadow-sm"
+                            className="w-[min(100%,70vw,calc(100dvh_-_16rem))] max-w-[320px] aspect-square object-contain rounded-xl shadow-sm"
                         />
                     </motion.div>
                     

@@ -26,7 +26,7 @@ export default function QuickLinks({ links }: QuickLinksProps) {
         </div>
       </div>
 
-      <div className="custom-scrollbar flex max-h-62 flex-col gap-2 overflow-y-auto pr-2 pb-1">
+      <div className="custom-scrollbar flex flex-col gap-2 pr-2 pb-1 lg:max-h-62 lg:overflow-y-auto">
         {links.map((item) => (
           <motion.div key={item.id} variants={itemVariants}>
             <QuickLinkItem item={item} />

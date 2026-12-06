@@ -28,6 +28,13 @@ export const linksConfig: LinkConfig[] = [
     icon: "UserCircle",
   },
   {
+    id: "github",
+    type: "link",
+    text: "View My GitHub",
+    link: "https://github.com/KieranPritchard",
+    icon: "Github",
+  },
+  {
     id: "blog",
     type: "link",
     text: "View My Blog",
@@ -40,13 +47,6 @@ export const linksConfig: LinkConfig[] = [
     text: "CTF Write Ups",
     link: "https://writeups.kpritchard.co.uk/",
     icon: "Globe",
-  },
-  {
-    id: "github",
-    type: "link",
-    text: "View My GitHub",
-    link: "https://github.com/KieranPritchard",
-    icon: "Github",
   },
   {
     id: "linkedin",
@@ -63,19 +63,19 @@ export const linksConfig: LinkConfig[] = [
     icon: "Credly",
   },
   {
-    id: "x",
-    type: "link",
-    text: "Follow on X",
-    link: "https://x.com/Overf10w_0x",
-    icon: "X",
-  },
-  {
     id: "cv",
     type: "download",
     text: "Download My C.V",
     file: "/documents/kieran_pritchard_cv.pdf",
     fileName: "KieranPritchard-C.V.pdf",
     icon: "Download",
+  },
+  {
+    id: "x",
+    type: "link",
+    text: "Follow on X",
+    link: "https://x.com/Overf10w_0x",
+    icon: "X",
   },
   {
     id: "share",
