@@ -41,9 +41,9 @@ function Summary({ className }: SummaryProps) {
 
                 {/* Section Heading with Animated Divider */}
                 <motion.div className="space-y-2" variants={textVariants}>
-                    <h3 className="scroll-m-20 text-xl md:text-2xl font-bold tracking-tight text-foreground leading-tight">
+                    <h2 className="scroll-m-20 text-xl md:text-2xl font-bold tracking-tight text-foreground leading-tight">
                         Learning by breaking things.
-                    </h3>
+                    </h2>
                     <motion.div 
                         className="h-1 bg-primary rounded-full" 
                         initial={{ width: 0 }}
@@ -58,8 +58,8 @@ function Summary({ className }: SummaryProps) {
                     variants={textVariants}
                 >
                     <p>
-                        I'm a T Level Software Development student at Bournemouth & Poole College, currently working as 1st Line IT Support alongside it. 
-                        I build software and study how to break it — CTFs, self-hosted lab work, offensive security fundamentals — because writing code with a real sense of where it'd fail makes it better code.
+                        I'm a T Level Digital Software Development student at Bournemouth & Poole College, with previous experience as a 1st Line Desktop Support Assistant. 
+                        I build software and study how to break it: CTFs, self-hosted lab work, offensive security fundamentals. Writing code with a real sense of where it'd fail makes it better code.
                     </p>
                     <p>
                         My focus splits two ways: full-stack development (Node.js, React, Next.js) and security tooling (Go, Python, Linux). 

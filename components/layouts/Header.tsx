@@ -12,7 +12,7 @@ interface HeaderProps {
 function Header({ className }: HeaderProps) {
     return (
         <>
-            <div className={cn(
+            <header className={cn(
                 "flex flex-col justify-center items-center gap-4 lg:gap-8 lg:flex-row px-4 md:px-0 mb-3", 
                 className
             )}>
@@ -55,11 +55,11 @@ function Header({ className }: HeaderProps) {
                         />
                     </div>
 
-                    <h2 className='text-sm md:text-base lg:text-lg font-medium tracking-tight mt-2 text-muted-foreground'>
+                    <span className='text-sm md:text-base lg:text-lg font-medium tracking-tight mt-2 text-muted-foreground'>
                         Ethical Hacker & Software Developer
-                    </h2>
+                    </span>
                 </motion.div>
-            </div>
+            </header>
         </>
     );
 }
