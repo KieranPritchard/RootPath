@@ -45,9 +45,9 @@ function ImageButton({ text, image, altText, icon, className }: ImageButtonProps
                             variant="outline"
                             size="lg"
                             className={cn(
-                                "w-full rounded-xl h-13 px-5 flex items-center transition-all duration-300",
-                                "text-sm md:text-base font-medium",
-                                "border-border/60 bg-card hover:bg-muted/50 hover:border-primary/20",
+                                "flex min-h-13 h-auto w-full items-center rounded-xl px-3 py-2 transition-all duration-300 sm:px-5",
+                                "whitespace-normal text-sm font-medium md:text-base",
+                                "border-border/60 bg-muted hover:bg-muted/80 hover:border-primary/20",
                                 "shadow-sm hover:shadow-md hover:shadow-primary/5",
                                 "cursor-pointer group/link",
                                 className
@@ -62,7 +62,7 @@ function ImageButton({ text, image, altText, icon, className }: ImageButtonProps
                                 </div>
                             )}
 
-                            <span className="flex-1 text-left leading-tight tracking-tight text-foreground">
+                            <span className="min-w-0 flex-1 whitespace-normal text-left leading-tight tracking-tight text-foreground">
                                 {text}
                             </span>
                         </Button>

@@ -3,22 +3,31 @@
 import { motion } from "framer-motion";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import type { LinkItem } from "@/types/link-item";
 
 // Stores the types for the props
 interface HeaderProps {
     className?: string;
+    links: LinkItem[];
 }
 
-function Header({ className }: HeaderProps) {
+const socialLinkIds = new Set(["github", "linkedin", "x", "Credly"]);
+
+function Header({ className, links }: HeaderProps) {
+    const socialLinks = links.filter(
+        (item): item is Extract<LinkItem, { type: "link" }> =>
+            item.type === "link" && socialLinkIds.has(item.id)
+    );
+
     return (
         <>
             <header className={cn(
-                "flex flex-col justify-center items-center gap-4 lg:gap-8 lg:flex-row px-4 md:px-0 mb-3", 
+                "mb-3 flex flex-col items-start justify-center gap-4 px-2 text-left",
                 className
             )}>
                 {/* Profile Image — circular with blue ring accent like portfolio */}
-                <motion.div 
-                    className='flex justify-center shrink-0'
+                <motion.div
+                    className='flex shrink-0 justify-start'
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
@@ -37,7 +46,7 @@ function Header({ className }: HeaderProps) {
 
                 {/* Text Content — bold heading + accent bar matching portfolio style */}
                 <motion.div 
-                    className="flex flex-col justify-center text-foreground w-full lg:text-left max-w-full"
+                    className="flex w-full max-w-full flex-col items-start justify-center text-foreground"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -48,16 +57,32 @@ function Header({ className }: HeaderProps) {
                             Kieran Pritchard
                         </h1>
                         <motion.div 
-                            className="h-1 bg-primary rounded-full mx-0" 
+                            className="h-1 rounded-full bg-primary"
                             initial={{ width: 0 }}
                             whileInView={{ width: 60 }}
                             transition={{ delay: 0.6, duration: 1 }}
                         />
                     </div>
 
-                    <span className='text-sm md:text-base lg:text-lg font-medium tracking-tight mt-2 text-muted-foreground'>
+                    <span className='mt-2 text-sm font-medium tracking-tight text-muted-foreground md:text-base lg:text-lg'>
                         Ethical Hacker & Software Developer
                     </span>
+                    <nav aria-label="Social links" className="mt-3 flex flex-wrap justify-start gap-2">
+                        {socialLinks.map((item) => (
+                            <a
+                                key={item.id}
+                                href={item.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={item.text}
+                                className="flex size-11 items-center justify-center rounded-xl border border-border/60 bg-card text-primary shadow-sm transition-colors hover:border-primary/20 hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                            >
+                                <span aria-hidden="true" className="[&>svg]:size-5">
+                                    {item.icon}
+                                </span>
+                            </a>
+                        ))}
+                    </nav>
                 </motion.div>
             </header>
         </>

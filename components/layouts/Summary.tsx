@@ -24,7 +24,7 @@ function Summary({ className }: SummaryProps) {
         <>
             {/* Animation container for the about section */}
             <motion.div 
-                className={cn("hidden lg:flex flex-col gap-3", className)}
+                className={cn("flex flex-col gap-3", className)}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-100px" }}
