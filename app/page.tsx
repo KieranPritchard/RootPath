@@ -6,6 +6,7 @@ import Header from "@/components/layouts/Header";
 import Summary from "@/components/layouts/Summary";
 import { loadLinks } from "@/lib/loadLinks";
 import "./globals.css";
+import SocialMediaPosts from "@/components/features/social/SocialMediaPosts";
 
 export default async function Page() {
   // Loads in the links from the config file
@@ -23,6 +24,7 @@ export default async function Page() {
 
           <Summary />
           <QuickLinks links={links} />
+          <SocialMediaPosts />
         </AnimatedContent>
         {/* The footer section */}
         <Footer />

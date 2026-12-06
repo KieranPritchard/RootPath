@@ -1,6 +1,9 @@
 import { SocialMediaPost } from "@/types/socialMediaPost";
 import { parseStringPromise } from "xml2js";
 
+export const dynamic = "force-static";
+export const revalidate = 900;
+
 // xml2js wraps every element in an array and puts attributes under "$"
 interface RawItem {
   link: string[];
