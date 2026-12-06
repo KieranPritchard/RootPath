@@ -1,5 +1,3 @@
-"use client"
-
 import { useEffect, useState } from "react";
 
 // Imports the animations library
@@ -7,19 +5,18 @@ import type { Variants } from "framer-motion";
 import { motion } from 'framer-motion';
 
 // Component Imports
-import Container from "./components/layout/Container";
-import Summary from './components/layout/Summary';
-import Header from './components/layout/Header';
-import LinkButton from './features/links/components/LinkButton';
-import DownloadButton from './features/links/components/DownloadButton';
-import ImageButton from "./features/links/components/ImageButton";
-import Footer from './components/layout/Footer';
+import Container from "@/components/layouts/Container";
+import Summary from "@/components/layouts/Summary";
+import Header from "@/components/layouts/Header";
+import Footer from "@/components/layouts/Footer";
+import LinkButton from "@/components/buttons/LinkButton";
+import DownloadButton from "@/components/buttons/DownloadButton";
+import ImageButton from "@/components/buttons/ImageButton";
+import { loadLinks } from "@/lib/links";
+import type { LinkItem } from "@/types/link-item";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 
-// Links config — edit src/links.tsx to add/remove/reorder links
-import { loadLinks } from './links';
-import type { LinkItem } from "./features/links/types/link-item";
-
-export default function App() {
+export default function HomePage() {
   const [links, setLinks] = useState<LinkItem[]>([]);
   const [linksError, setLinksError] = useState<string | null>(null);
 
@@ -64,7 +61,8 @@ export default function App() {
   };
 
   return (
-    <>
+    <ThemeProvider>
+      <>
       {/* Swaps the content in a full lenght background */}
       <div className='h-dvh overflow-hidden bg-background py-2 px-3 sm:px-6 lg:px-8 selection:bg-primary/20 selection:text-primary flex items-center justify-center'>
         {/* Stores the background for all of the content */}
@@ -141,6 +139,7 @@ export default function App() {
           <Footer />
         </Container>
       </div>
-    </>
+      </>
+    </ThemeProvider>
   );
 }

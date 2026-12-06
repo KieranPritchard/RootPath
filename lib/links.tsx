@@ -3,12 +3,8 @@ import { siCredly, siGithub } from "simple-icons";
 import { FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6"
 
-// Assets — import any files you need here
-import CV from "/kieran_pritchard_cv.pdf";
-import ScanCode from "/qr-code.png";
-
 // Types and Ultilities
-import type { LinkItem } from "@/features/links/types/link-item";
+import type { LinkItem } from "@/types/link-item";
 import { SimpleIcon } from "@/lib/simpleIcon";
 
 type LinkConfig =
@@ -30,11 +26,11 @@ const iconComponents: Record<string, React.ReactNode> = {
 
 function publicUrl(path: string): string {
   if (/^https?:\/\//.test(path)) return path;
-  return `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${path.replace(/^\/+/, "")}`;
 }
 
 export async function loadLinks(): Promise<LinkItem[]> {
-  const response = await fetch(`${import.meta.env.BASE_URL}links.json`);
+  const response = await fetch(publicUrl("/links.json"));
   if (!response.ok) {
     throw new Error(`Could not load links.json (HTTP ${response.status})`);
   }
@@ -55,14 +51,14 @@ export async function loadLinks(): Promise<LinkItem[]> {
       return {
         ...item,
         icon,
-        file: publicUrl(item.file || CV),
+        file: publicUrl(item.file || "/documents/kieran_pritchard_cv.pdf"),
       };
     }
 
     return {
       ...item,
       icon,
-      image: publicUrl(item.image || ScanCode),
+      image: publicUrl(item.image || "/images/qr-code.png"),
     };
   });
 }

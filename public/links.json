@@ -52,7 +52,7 @@
     "id": "cv",
     "type": "download",
     "text": "Download My C.V",
-    "file": "/kieran_pritchard_cv.pdf",
+    "file": "/documents/kieran_pritchard_cv.pdf",
     "fileName": "KieranPritchard-C.V.pdf",
     "icon": "Download"
   },
@@ -60,7 +60,7 @@
     "id": "share",
     "type": "image",
     "text": "Share with others",
-    "image": "/qr-code.png",
+    "image": "/images/qr-code.png",
     "altText": "QR code to share portfolio",
     "icon": "Share2"
   }
