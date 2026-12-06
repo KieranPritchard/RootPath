@@ -1,7 +1,7 @@
 import DownloadButton from "@/components/buttons/DownloadButton";
 import ImageButton from "@/components/buttons/ImageButton";
 import LinkButton from "@/components/buttons/LinkButton";
-import type { LinkItem } from "@/types/link-item";
+import type { LinkItem } from "@/types/linkItem";
 
 export default function QuickLinkItem({ item }: { item: LinkItem }) {
 	if (item.type === "link") {

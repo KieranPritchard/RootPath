@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import type { LinkItem } from "@/types/link-item";
+import type { LinkItem } from "@/types/linkItem";
 
 // Stores the types for the props
 interface HeaderProps {

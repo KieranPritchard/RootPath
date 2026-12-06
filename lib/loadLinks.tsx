@@ -1,6 +1,6 @@
 import { Globe } from "lucide-react";
 import { linksConfig, iconComponents } from "@/lib/links";
-import type { LinkItem } from "@/types/link-item";
+import type { LinkItem } from "@/types/linkItem";
 import { publicUrl } from "@/lib/publicUrl";
 
 export async function loadLinks(): Promise<LinkItem[]> {

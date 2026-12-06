@@ -3,7 +3,7 @@
 import type { Variants } from "framer-motion";
 import { motion } from "framer-motion";
 import QuickLinkItem from "@/components/features/home/QuickLinkItem";
-import type { LinkItem } from "@/types/link-item";
+import type { LinkItem } from "@/types/linkItem";
 
 // Animation variants matching portfolio's staggered reveal
 const textVariants: Variants = {
