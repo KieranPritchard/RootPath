@@ -48,20 +48,20 @@ function LinkButton({ text, link, icon, className }: LinkButtonProps) {
                         rel="noopener noreferrer"
                         className="flex items-center w-full gap-3"
                     >
-                    {/* Icon section */}
-                    <div className="flex items-center justify-center shrink-0 w-9 h-9 rounded-lg bg-primary/8 text-primary">
-                        <span className="[&>svg]:w-4.5 [&>svg]:h-4.5">
-                            {icon}
+                        {/* Icon section */}
+                        <div className="flex items-center justify-center shrink-0 w-9 h-9 rounded-lg bg-primary/8 text-primary">
+                            <span className="[&>svg]:w-4.5 [&>svg]:h-4.5">
+                                {icon}
+                            </span>
+                        </div>
+
+                        {/* Text */}
+                        <span className="min-w-0 flex-1 whitespace-normal text-left leading-tight tracking-tight text-foreground">
+                            {text}
                         </span>
-                    </div>
 
-                    {/* Text */}
-                    <span className="min-w-0 flex-1 whitespace-normal text-left leading-tight tracking-tight text-foreground">
-                        {text}
-                    </span>
-
-                    {/* Arrow indicator */}
-                    <ArrowUpRight className="w-4 h-4 text-muted-foreground opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200" />
+                        {/* Arrow indicator */}
+                        <ArrowUpRight className="w-4 h-4 text-muted-foreground opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200" />
                     </a>
                 </Button>
             </motion.div>
