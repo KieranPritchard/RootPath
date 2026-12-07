@@ -8,7 +8,7 @@ import { ExternalLink } from "lucide-react";
 
 export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
     return (
-        <Card className="w-full gap-0 overflow-hidden rounded-2xl border py-0 shadow-sm transition-colors hover:border-primary/25">
+        <Card className="w-full gap-0 overflow-hidden rounded-2xl border bg-muted/20 py-0 transition-all duration-300 hover:border-primary">
             <div className="flex items-center gap-3 px-4 pt-4">
                 <Avatar className="size-10 border border-border">
                     <AvatarImage
@@ -67,7 +67,7 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 block overflow-hidden rounded-xl border bg-muted/20 transition-colors hover:border-primary/30"
+                        className="mt-3 block overflow-hidden rounded-xl border bg-muted/20 transition-all duration-300 hover:border-primary"
                     >
                         {link.image && (
                             <img
@@ -100,7 +100,7 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                 ))}
             </CardContent>
 
-            <CardFooter className="border-t px-4 py-2.5">
+            <CardFooter className="border-t px-4 py-2.5 [.border-t]:pt-2.5">
                 <Button
                     asChild
                     variant="ghost"

@@ -9,6 +9,7 @@ import NoPosts from "./NoPosts";
 import LoadingPosts from "./LoadingPosts";
 import PostsError from "./PostsError";
 import SocialMediaPostCard from "./SocialMediaPostCard";
+import { SiX } from "react-icons/si";
 
 interface SocialPostsProps {
     /** Maximum number of posts to show */
@@ -83,8 +84,10 @@ export default function SocialMediaPosts({ limit = 3 }: SocialPostsProps) {
                         Social
                     </span>
                 </div>
-                <h2 className="text-xl font-bold leading-tight tracking-tight text-foreground md:text-2xl">
-                    Latest from X
+                <h2 className="flex items-center gap-2 text-xl font-bold leading-tight tracking-tight text-foreground md:text-2xl">
+                    Latest from
+                    <SiX className="size-[0.85em]" aria-hidden="true" />
+                    <span className="sr-only">X</span>
                 </h2>
                 <motion.div
                     className="h-1 rounded-full bg-primary"
