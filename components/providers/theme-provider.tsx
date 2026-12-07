@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+// TODO: Add comments to ensure clarity on the purpose of each section and prop
+
 type Theme = "dark" | "light" | "system"
 type ResolvedTheme = "dark" | "light"
 

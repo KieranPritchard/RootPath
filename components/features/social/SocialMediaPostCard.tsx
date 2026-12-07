@@ -6,6 +6,9 @@ import { publicUrl } from "@/lib/publicUrl";
 import type { SocialMediaPost } from "@/types/socialMediaPost";
 import { ExternalLink } from "lucide-react";
 
+// TODO: Switch images and video to the next js components
+// TODO: Add comments to ensure clarity on the purpose of each section and prop
+
 export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
     return (
         <Card className="w-full gap-0 overflow-hidden rounded-2xl border bg-muted/20 py-0 transition-all duration-300 hover:border-primary">

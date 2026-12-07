@@ -4,6 +4,8 @@ import type { Variants } from "framer-motion";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+// TODO: Bold phrases to draw attention to
+
 // Stores the types for the props
 interface SummaryProps {
     className?: string;

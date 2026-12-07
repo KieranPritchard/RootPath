@@ -3,6 +3,8 @@ import { siCredly, siGithub } from "simple-icons";
 import { FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6"
 
+// TODO: Add comments to ensure clarity on the purpose of each section and prop
+
 // Types and Ultilities
 import { SimpleIcon } from "@/lib/simpleIcon";
 import type { LinkConfig } from "@/types/linkConfig";

@@ -26,6 +26,8 @@ export default function SocialMediaPosts({ limit = 3 }: SocialPostsProps) {
         // Create an AbortController to allow aborting the fetch request if the component unmounts
         const controller = new AbortController();
 
+        // TODO: consider adding a cache layer and bringing in axios 
+
         // Fetch the social media posts from the API
         fetch(publicUrl("/social-posts"), { signal: controller.signal })
         // Handle the response and update the state accordingly

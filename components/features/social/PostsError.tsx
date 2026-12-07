@@ -2,6 +2,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
 
+// TODO: Add comments to ensure clarity on the purpose of each section and prop
+// TODO: Consider adding a retry limit to prevent infinite retries in case of persistent errors
+// TODO: Add an interface for the props to improve type safety and readability
+
 export default function PostsError({
     setState,
     setAttempt,
