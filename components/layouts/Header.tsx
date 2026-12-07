@@ -67,6 +67,8 @@ function Header({ className, links }: HeaderProps) {
                     <span className='mt-2 text-sm font-medium tracking-tight text-muted-foreground md:text-base lg:text-lg'>
                         Ethical Hacker & Software Developer
                     </span>
+
+                    {/* TODO: Make this a separate Social Links component */}
                     <nav aria-label="Social links" className="mt-3 flex flex-wrap justify-start gap-2">
                         {socialLinks.map((item) => (
                             <a
@@ -75,7 +77,7 @@ function Header({ className, links }: HeaderProps) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={item.text}
-                                className="flex size-11 items-center justify-center rounded-xl border border-border/60 bg-card text-primary shadow-sm transition-colors hover:border-primary/20 hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                className="flex size-11 items-center justify-center rounded-xl border bg-muted/20 text-primary transition-all duration-300 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                             >
                                 <span aria-hidden="true" className="[&>svg]:size-5">
                                     {item.icon}
