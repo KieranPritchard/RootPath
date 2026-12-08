@@ -9,6 +9,7 @@ import { FaXTwitter } from "react-icons/fa6"
 import { SimpleIcon } from "@/lib/simpleIcon";
 import type { LinkConfig } from "@/types/linkConfig";
 
+// Stores the icon components for the links
 export const iconComponents: Record<string, React.ReactNode> = {
   Globe: <Globe />,
   Download: <Download />,
@@ -21,6 +22,7 @@ export const iconComponents: Record<string, React.ReactNode> = {
   Credly: <SimpleIcon icon={siCredly} />
 };
 
+// Stores the configuration for the links
 export const linksConfig: LinkConfig[] = [
   {
     id: "portfolio",
