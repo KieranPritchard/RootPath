@@ -141,6 +141,20 @@ export default function SocialMediaPosts({ limit = 3 }: SocialPostsProps) {
                     </li>
                 ))}
             </ul>
+
+            {/* Primary Copyright — muted to not compete with content */}
+            <p className="text-xs md:text-sm font-medium text-muted-foreground/70 tracking-tight">
+                Inspired by{" "}
+                <a
+                    href="https://tjg.gg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 transition-colors duration-300 hover:text-primary"
+                >
+                    @ThatJoshGuys
+                </a>
+                {"'"} work on Twidget.
+            </p>
         </section>
     );
 }
