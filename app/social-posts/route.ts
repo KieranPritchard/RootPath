@@ -313,7 +313,7 @@ export async function GET() {
 
     // Fetch the feed from fxtwitter.com, which caches the Twitter feed and provides it as XML.
     try {
-        const response = await fetch(feedUrl, {
+        let response = await fetch(feedUrl, {
             next: { revalidate: 900 }, // cache for 15 minutes
         });
         console.info("[social-posts] Feed response", {
@@ -323,7 +323,23 @@ export async function GET() {
             contentType: response.headers.get("content-type"),
         });
 
-        // If the response is not OK, return a 502 Bad Gateway error with the status code.
+        // A cached upstream error can outlive a brief outage, so retry once without cache.
+        if (!response.ok) {
+            console.warn("[social-posts] Retrying failed feed request without cache", {
+                status: response.status,
+            });
+            const retryUrl = new URL(feedUrl);
+            retryUrl.searchParams.set("_", Date.now().toString());
+            response = await fetch(retryUrl, { cache: "no-store" });
+            console.info("[social-posts] Feed retry response", {
+                status: response.status,
+                statusText: response.statusText,
+                ok: response.ok,
+                contentType: response.headers.get("content-type"),
+            });
+        }
+
+        // If both attempts fail, return a 502 Bad Gateway error with the final status code.
         if (!response.ok) {
             console.error("[social-posts] Feed request failed", {
                 status: response.status,
