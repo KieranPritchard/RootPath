@@ -305,15 +305,30 @@ async function fetchLinkPreview(
 
 // The GET handler fetches the social feed, parses it, and returns a JSON array of posts.
 export async function GET() {
+    const feedUrl = `https://fxtwitter.com/${ACCOUNT_HANDLE}/feed.xml`;
+    console.info("[social-posts] Request started", {
+        account: ACCOUNT_HANDLE,
+        feedUrl,
+    });
+
     // Fetch the feed from fxtwitter.com, which caches the Twitter feed and provides it as XML.
     try {
-        // Fetch the feed from fxtwitter.com, which caches the Twitter feed and provides it as XML.
-        const response = await fetch(`https://fxtwitter.com/${ACCOUNT_HANDLE}/feed.xml`, {
+        const response = await fetch(feedUrl, {
             next: { revalidate: 900 }, // cache for 15 minutes
+        });
+        console.info("[social-posts] Feed response", {
+            status: response.status,
+            statusText: response.statusText,
+            ok: response.ok,
+            contentType: response.headers.get("content-type"),
         });
 
         // If the response is not OK, return a 502 Bad Gateway error with the status code.
         if (!response.ok) {
+            console.error("[social-posts] Feed request failed", {
+                status: response.status,
+                statusText: response.statusText,
+            });
             return Response.json(
                 { error: `Feed request failed with status ${response.status}` },
                 { status: 502 }
@@ -323,10 +338,10 @@ export async function GET() {
         // Parse the XML response into a JavaScript object.
         const parsed = (await parseStringPromise(await response.text())) as ParsedFeed;
         const items = parsed.rss.channel[0].item ?? [];
+        console.info("[social-posts] Feed parsed", { itemCount: items.length });
 
         // Map the raw items to a more convenient structure for the client.
-        const postsWithLinks = items
-            .map((item) => {
+        const parsedPosts = items.map((item) => {
                 const url = item.link[0];
                 const text = htmlToText(item.description[0]);
                 const media = (item.enclosure ?? []).reduce<SocialMediaAttachment[]>(
@@ -358,8 +373,16 @@ export async function GET() {
                     media,
                     links: extractExternalLinks(item.description[0], text, url),
                 };
-            })
-            .filter((post) => post.handle.toLowerCase() === ACCOUNT_HANDLE.toLowerCase());
+            });
+        const postsWithLinks = parsedPosts.filter(
+            (post) => post.handle.toLowerCase() === ACCOUNT_HANDLE.toLowerCase()
+        );
+        console.info("[social-posts] Posts filtered", {
+            parsed: parsedPosts.length,
+            authoredByAccount: postsWithLinks.length,
+            filteredOut: parsedPosts.length - postsWithLinks.length,
+        });
+
         const posts: SocialMediaPost[] = await Promise.all(
             postsWithLinks.map(async (post, index) => {
                 const { links, ...socialPost } = post;
@@ -369,10 +392,15 @@ export async function GET() {
                 return { ...socialPost, linkPreviews };
             })
         );
+        console.info("[social-posts] Response ready", {
+            posts: posts.length,
+            postsWithMedia: posts.filter((post) => post.media.length > 0).length,
+            postsWithLinkPreviews: posts.filter((post) => post.linkPreviews.length > 0).length,
+        });
 
         return Response.json(posts);
     } catch (error) {
-        console.error("Failed to load social posts:", error);
+        console.error("[social-posts] Failed to build response", error);
         return Response.json({ error: "Failed to load social posts" }, { status: 500 });
     }
 }

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { publicUrl } from "@/lib/publicUrl";
 import type { LinkItem } from "@/types/linkItem";
 
 // Stores the types for the props
@@ -36,7 +37,7 @@ function Header({ className, links }: HeaderProps) {
                     {/* Displays the image of me */}
                     <Avatar className="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 shadow-2xl shadow-primary/10 border-4 border-primary/15 ring-2 ring-primary/5 ring-offset-2 ring-offset-card">
                         <AvatarImage 
-                            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/profile/kieran-pritchard.jpg`}
+                            src={publicUrl("/images/profile/kieran-pritchard.jpg")}
                             alt="Kieran Pritchard" 
                             className="object-cover transition-transform duration-500 hover:scale-105"
                         />

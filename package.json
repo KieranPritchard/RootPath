@@ -1,6 +1,5 @@
 {
   "name": "rootpath",
-  "homepage": "https://KieranPritchard.github.io/RootPath/",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -11,9 +10,7 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "start": "next start",
-    "check-links": "tsx scripts/check-links.ts",
-    "predeploy": "GITHUB_PAGES=1 npm run build",
-    "deploy": "gh-pages -d dist"
+    "check-links": "tsx scripts/check-links.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -42,11 +39,9 @@
     "@types/xml2js": "^0.4.14",
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "gh-pages": "^6.3.0",
     "globals": "^16.5.0",
     "prettier": "^3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
-    "serve": "^14.2.8",
     "tsx": "^4.23.13",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.57.1"

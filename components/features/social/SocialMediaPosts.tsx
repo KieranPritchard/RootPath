@@ -25,22 +25,56 @@ export default function SocialMediaPosts({ limit = 3 }: SocialPostsProps) {
     useEffect(() => {
         // Create an AbortController to allow aborting the fetch request if the component unmounts
         const controller = new AbortController();
+        const requestUrl = publicUrl("/social-posts");
 
-        // TODO: consider adding a cache layer and bringing in axios 
+        console.info("[SocialMediaPosts] Fetch started", {
+            url: requestUrl,
+            attempt,
+            limit,
+        });
 
         // Fetch the social media posts from the API
-        fetch(publicUrl("/social-posts"), { signal: controller.signal })
-        // Handle the response and update the state accordingly
-        .then((res) => {
-            if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-            return res.json() as Promise<SocialMediaPost[]>;
-        })
-        // If the fetch is successful, update the state to "success" with the posts, limited to the specified number
-        .then((posts) => setState({ status: "success", posts: posts.slice(0, limit) }))
-        // If there is an error, update the state to "error" unless the error is an AbortError
-        .catch((err) => {
-            if (err.name !== "AbortError") setState({ status: "error" });
-        });
+        fetch(requestUrl, { signal: controller.signal })
+            .then(async (res) => {
+                console.info("[SocialMediaPosts] Fetch response", {
+                    status: res.status,
+                    statusText: res.statusText,
+                    ok: res.ok,
+                    url: res.url,
+                    contentType: res.headers.get("content-type"),
+                });
+                if (!res.ok) {
+                    const bodyPreview = (await res.text()).slice(0, 300);
+                    console.error("[SocialMediaPosts] Non-OK response body", {
+                        status: res.status,
+                        bodyPreview,
+                    });
+                    throw new Error(`Request failed with status ${res.status}`);
+                }
+                return res.json() as Promise<SocialMediaPost[]>;
+            })
+            .then((posts) => {
+                const visiblePosts = posts.slice(0, limit);
+                console.info("[SocialMediaPosts] Posts loaded", {
+                    received: posts.length,
+                    displayed: visiblePosts.length,
+                    withMedia: visiblePosts.filter((post) => post.media.length > 0).length,
+                    withLinkPreviews: visiblePosts.filter((post) => post.linkPreviews.length > 0).length,
+                });
+                setState({ status: "success", posts: visiblePosts });
+            })
+            .catch((err: unknown) => {
+                if (err instanceof Error && err.name === "AbortError") {
+                    console.info("[SocialMediaPosts] Fetch aborted", { url: requestUrl });
+                    return;
+                }
+                console.error("[SocialMediaPosts] Fetch failed", {
+                    url: requestUrl,
+                    attempt,
+                    error: err,
+                });
+                setState({ status: "error" });
+            });
 
         return () => controller.abort();
     }, [limit, attempt]);

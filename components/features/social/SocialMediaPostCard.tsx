@@ -17,6 +17,11 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                     <AvatarImage
                         src={publicUrl("/images/profile/kieran-pritchard.jpg")}
                         alt=""
+                        onError={() => {
+                            console.error("[SocialMediaPostCard] Profile image failed to load", {
+                                postUrl: post.url,
+                            });
+                        }}
                     />
                     <AvatarFallback>KP</AvatarFallback>
                 </Avatar>
@@ -47,6 +52,12 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                             preload="metadata"
                             aria-label="Video attached to post"
                             className="mt-3 max-h-96 w-full rounded-xl border bg-black"
+                            onError={() => {
+                                console.error("[SocialMediaPostCard] Video failed to load", {
+                                    postUrl: post.url,
+                                    mediaUrl: attachment.url,
+                                });
+                            }}
                         >
                             <source
                                 src={attachment.url}
@@ -61,6 +72,12 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                             alt=""
                             loading="lazy"
                             className="mt-3 max-h-96 w-full rounded-xl border object-cover"
+                            onError={() => {
+                                console.error("[SocialMediaPostCard] Media image failed to load", {
+                                    postUrl: post.url,
+                                    mediaUrl: attachment.url,
+                                });
+                            }}
                         />
                     )
                 )}
@@ -78,6 +95,12 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                                 alt=""
                                 loading="lazy"
                                 className="aspect-[1.91/1] w-full border-b object-cover"
+                                onError={() => {
+                                    console.error("[SocialMediaPostCard] Link preview image failed to load", {
+                                        postUrl: post.url,
+                                        imageUrl: link.image,
+                                    });
+                                }}
                             />
                         )}
                         <div className="flex items-start gap-3 p-3">
