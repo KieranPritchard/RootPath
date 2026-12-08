@@ -153,7 +153,16 @@ export default function SocialMediaPosts({ limit = 3 }: SocialPostsProps) {
                 >
                     @ThatJoshGuys
                 </a>
-                {"'"} work on Twidget.
+                {"'"} work on Twidget, who was inspired by{" "}
+                <a
+                    href="https://college.kingowen.fyi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 transition-colors duration-300 hover:text-primary"
+                >
+                    @KingOwenFYI
+                </a>
+                {"."}
             </p>
         </section>
     );
