@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "start": "serve dist",
+    "start": "next start",
     "check-links": "tsx scripts/check-links.ts",
     "predeploy": "GITHUB_PAGES=1 npm run build",
     "deploy": "gh-pages -d dist"
