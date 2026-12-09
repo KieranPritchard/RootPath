@@ -6,6 +6,8 @@ import { publicUrl } from "@/lib/publicUrl";
 import type { SocialMediaPost } from "@/types/socialMediaPost";
 import { ExternalLink } from "lucide-react";
 import { PostText } from "./PostText";
+import PostVideo from "./PostVideo";
+import PostImage from "./PostImage";
 
 // TODO: Switch images and video to the next js components
 // TODO: Add comments to ensure clarity on the purpose of each section and prop
@@ -46,40 +48,9 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                 </p>
                 {post.media.map((attachment) =>
                     attachment.kind === "video" ? (
-                        <video
-                            key={attachment.url}
-                            controls
-                            playsInline
-                            preload="metadata"
-                            aria-label="Video attached to post"
-                            className="mt-3 max-h-96 w-full rounded-xl border bg-black"
-                            onError={() => {
-                                console.error("[SocialMediaPostCard] Video failed to load", {
-                                    postUrl: post.url,
-                                    mediaUrl: attachment.url,
-                                });
-                            }}
-                        >
-                            <source
-                                src={attachment.url}
-                                type={attachment.mimeType}
-                            />
-                            Your browser does not support embedded video.
-                        </video>
+                        <PostVideo post={post} attachment={attachment} />
                     ) : (
-                        <img
-                            key={attachment.url}
-                            src={attachment.url}
-                            alt=""
-                            loading="lazy"
-                            className="mt-3 max-h-96 w-full rounded-xl border object-cover"
-                            onError={() => {
-                                console.error("[SocialMediaPostCard] Media image failed to load", {
-                                    postUrl: post.url,
-                                    mediaUrl: attachment.url,
-                                });
-                            }}
-                        />
+                        <PostImage post={post} attachment={attachment} />
                     )
                 )}
                 {post.linkPreviews.map((link) => (
