@@ -4,6 +4,7 @@ import type {
     SocialMediaAttachment,
     SocialMediaLinkPreview,
     SocialMediaPost,
+    SocialMediaPostStats,
 } from "@/types/socialMediaPost";
 import { parseStringPromise } from "xml2js";
 
@@ -303,6 +304,40 @@ async function fetchLinkPreview(
     }
 }
 
+async function fetchPostStats(postUrl: string): Promise<SocialMediaPostStats | null> {
+    try {
+        const pathParts = new URL(postUrl).pathname.split("/").filter(Boolean);
+        const statusId = pathParts[pathParts.length - 1];
+        if (!statusId) return null;
+
+        const response = await fetch(`https://api.fxtwitter.com/status/${statusId}`, {
+            cache: "no-store",
+            signal: AbortSignal.timeout(4000),
+        });
+        if (!response.ok) return null;
+
+        const data = await response.json() as {
+            tweet?: {
+                replies?: number;
+                retweets?: number;
+                likes?: number;
+                views?: number | null;
+            };
+        };
+        if (!data.tweet) return null;
+
+        return {
+            replies: data.tweet.replies ?? 0,
+            reposts: data.tweet.retweets ?? 0,
+            likes: data.tweet.likes ?? 0,
+            views: data.tweet.views ?? null,
+        };
+    } catch (error) {
+        console.warn(`[social-posts] Could not load stats for ${postUrl}:`, error);
+        return null;
+    }
+}
+
 // The GET handler fetches the social feed, parses it, and returns a JSON array of posts.
 export async function GET() {
     const feedUrl = `https://fxtwitter.com/${ACCOUNT_HANDLE}/feed.xml`;
@@ -405,7 +440,8 @@ export async function GET() {
                 const linkPreviews = index < 3
                     ? await Promise.all(links.map(fetchLinkPreview))
                     : [];
-                return { ...socialPost, linkPreviews };
+                const stats = index < 3 ? await fetchPostStats(post.url) : null;
+                return { ...socialPost, linkPreviews, stats };
             })
         );
         console.info("[social-posts] Response ready", {

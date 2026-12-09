@@ -13,6 +13,13 @@ export interface SocialMediaLinkPreview {
     image: string | null;
 }
 
+export interface SocialMediaPostStats {
+    replies: number;
+    reposts: number;
+    likes: number;
+    views: number | null;
+}
+
 export interface SocialMediaPost {
     url: string;
     handle: string;
@@ -20,4 +27,5 @@ export interface SocialMediaPost {
     date: string; // ISO string
     media: SocialMediaAttachment[];
     linkPreviews: SocialMediaLinkPreview[];
+    stats: SocialMediaPostStats | null;
 }
