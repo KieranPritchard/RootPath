@@ -5,6 +5,7 @@ import { dateFormat } from "@/lib/dateFormat";
 import { publicUrl } from "@/lib/publicUrl";
 import type { SocialMediaPost } from "@/types/socialMediaPost";
 import { ExternalLink } from "lucide-react";
+import { PostText } from "./PostText";
 
 // TODO: Switch images and video to the next js components
 // TODO: Add comments to ensure clarity on the purpose of each section and prop
@@ -41,7 +42,7 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
 
             <CardContent className="px-4 pt-3 pb-4">
                 <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/90">
-                    {post.text}
+                    <PostText text={post.text} />
                 </p>
                 {post.media.map((attachment) =>
                     attachment.kind === "video" ? (
