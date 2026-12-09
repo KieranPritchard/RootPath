@@ -5,10 +5,10 @@ import { dateFormat } from "@/lib/dateFormat";
 import { publicUrl } from "@/lib/publicUrl";
 import type { SocialMediaPost } from "@/types/socialMediaPost";
 import { ExternalLink } from "lucide-react";
-import { PostText } from "./PostText";
-import PostVideo from "./PostVideo";
-import PostImage from "./PostImage";
-import PostLinkPreview from "./PostLinkPreview";
+import { PostText } from "./post-parts/PostText";
+import PostVideo from "./post-parts/PostVideo";
+import PostImage from "./post-parts/PostImage";
+import PostLinkPreview from "./post-parts/PostLinkPreview";
 
 export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
     return (
