@@ -8,8 +8,8 @@ import { ExternalLink } from "lucide-react";
 import { PostText } from "./PostText";
 import PostVideo from "./PostVideo";
 import PostImage from "./PostImage";
+import PostLinkPreview from "./PostLinkPreview";
 
-// TODO: Switch images and video to the next js components
 // TODO: Add comments to ensure clarity on the purpose of each section and prop
 
 export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
@@ -54,47 +54,7 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                     )
                 )}
                 {post.linkPreviews.map((link) => (
-                    <a
-                        key={link.url}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 block overflow-hidden rounded-xl border bg-muted/20 transition-all duration-300 hover:border-primary"
-                    >
-                        {link.image && (
-                            <img
-                                src={link.image}
-                                alt=""
-                                loading="lazy"
-                                className="aspect-[1.91/1] w-full border-b object-cover"
-                                onError={() => {
-                                    console.error("[SocialMediaPostCard] Link preview image failed to load", {
-                                        postUrl: post.url,
-                                        imageUrl: link.image,
-                                    });
-                                }}
-                            />
-                        )}
-                        <div className="flex items-start gap-3 p-3">
-                            <div className="min-w-0 flex-1">
-                                <p className="text-xs text-muted-foreground">
-                                    {link.host}
-                                </p>
-                                <p className="mt-1 line-clamp-2 text-sm font-semibold text-foreground">
-                                    {link.title}
-                                </p>
-                                {link.description && (
-                                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                                        {link.description}
-                                    </p>
-                                )}
-                            </div>
-                            <ExternalLink
-                                className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                                aria-hidden="true"
-                            />
-                        </div>
-                    </a>
+                    <PostLinkPreview post={post} link={link} />
                 ))}
             </CardContent>
 
