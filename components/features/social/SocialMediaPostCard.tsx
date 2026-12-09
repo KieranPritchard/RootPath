@@ -10,11 +10,11 @@ import PostVideo from "./PostVideo";
 import PostImage from "./PostImage";
 import PostLinkPreview from "./PostLinkPreview";
 
-// TODO: Add comments to ensure clarity on the purpose of each section and prop
-
 export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
     return (
+        /* Creates the background of the post  */
         <Card className="w-full gap-0 overflow-hidden rounded-2xl border bg-muted/20 py-0 transition-all duration-300 hover:border-primary">
+            {/* Creates the header */}
             <div className="flex items-center gap-3 px-4 pt-4">
                 <Avatar className="size-10 border border-border">
                     <AvatarImage
@@ -42,6 +42,7 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                 </div>
             </div>
 
+            {/* Handles the content with custom components */}
             <CardContent className="px-4 pt-3 pb-4">
                 <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/90">
                     <PostText text={post.text} />
@@ -58,6 +59,7 @@ export default function SocialMediaPostCard({post}: { post: SocialMediaPost }) {
                 ))}
             </CardContent>
 
+            {/* Card footer */}
             <CardFooter className="border-t px-4 py-2.5 [.border-t]:pt-2.5">
                 <Button
                     asChild
